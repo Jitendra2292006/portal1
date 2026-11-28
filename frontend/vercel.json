@@ -1,3 +1,12 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "env": {
+    "CI": "false",
+    "REACT_APP_BASE_URL": "https://portal1-bzqs.onrender.com"
+  }
 }
