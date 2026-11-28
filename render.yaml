@@ -1,0 +1,47 @@
+# One-click deploy on Render: New > Blueprint > pick this repository.
+# After the first deploy, fill the secret values in each service's Environment tab.
+services:
+  - type: web
+    name: bca-portal-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: MONGO_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_NAME
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: COLLEGE_NAME
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: UNIVERSITY_NAME
+        value: SSJU Almora - Samarth portal
+      - key: UNIVERSITY_URL
+        value: https://ssju.samarth.edu.in/
+
+  - type: web
+    name: bca-portal
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: build
+    envVars:
+      - key: REACT_APP_BASE_URL
+        sync: false
+      - key: CI
+        value: "false"
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

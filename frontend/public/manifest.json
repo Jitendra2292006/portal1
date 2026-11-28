@@ -1,0 +1,33 @@
+{
+  "short_name": "BCA Portal",
+  "name": "BCA Portal - BTKIT Dwarahat",
+  "description": "Attendance, assignments and profiles for BCA students and faculty",
+  "icons": [
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#b71c2b",
+  "background_color": "#ffffff",
+  "id": "/",
+  "lang": "en",
+  "orientation": "portrait-primary"
+}
